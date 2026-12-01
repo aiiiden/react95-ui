@@ -98,49 +98,38 @@ Pixel fonts only look sharp at their native size or a whole multiple of it. Each
 
 ## Install from the registry
 
-Three ways, all served from this repository. Items pull in what they depend on (the theme, `cn()`, other components and npm packages).
-
-**1. GitHub address** (no configuration):
+React95 UI is in the [shadcn registry directory](https://ui.shadcn.com/docs/directory) as `@react95-ui`, so the CLI finds it without any configuration:
 
 ```bash
-npx shadcn@latest add aiiiden/react95-ui/theme aiiiden/react95-ui/button aiiiden/react95-ui/window
+npx shadcn@latest add @react95-ui/button @react95-ui/window
 ```
 
-**2. URL** (no configuration):
+Items pull in what they depend on (the theme, `cn()`, other components and npm packages). The version follows your project: one set up on Base UI (`style` in `components.json` is `base-nova`, `base-vega`, ...) gets the Base UI version of each component, and any other project gets the Radix UI version.
+
+Two other ways, for when you want to choose the version yourself or not go through the directory:
+
+**URL**
 
 ```bash
-npx shadcn@latest add https://react95-ui.hjjam100.workers.dev/r/button.json
+npx shadcn@latest add https://react95-ui.hjjam100.workers.dev/r/button.json        # Radix UI
+npx shadcn@latest add https://react95-ui.hjjam100.workers.dev/r/base/button.json   # Base UI
 ```
 
-**3. Namespace**. Add the registry to your app's `components.json` once:
-
-```json
-{
-  "registries": {
-    "@react95-ui": "https://react95-ui.hjjam100.workers.dev/r/{style}/{name}.json"
-  }
-}
-```
-
-The CLI fills `{style}` with the `style` in your `components.json`. A project set up on Base UI (`base-nova`, `base-vega`, ...) gets the Base UI version of each component, and any other project gets the Radix UI version.
+**GitHub address** (Radix UI version only)
 
 ```bash
-npx shadcn@latest add @react95-ui/theme @react95-ui/button @react95-ui/window
+npx shadcn@latest add aiiiden/react95-ui/button aiiiden/react95-ui/window
 ```
 
 The full item list is in [`registry.json`](./registry.json).
 
 The same site is also published on GitHub Pages at `https://aiiiden.github.io/react95-ui/`, with its own copy of the registry. Addresses there keep working.
 
-The theme installs as plain files and needs no shadcn setup. Components need a `components.json`; if the CLI offers to create one and asks for a component library, pick the one you are installing from here (Radix UI for the addresses above), so stock shadcn components you add later use the same library.
+The theme installs as plain files and needs no shadcn setup. Components need a `components.json`; if the CLI offers to create one and asks for a component library, pick Radix UI or Base UI and the `@react95-ui` components will match it.
 
 ### Radix UI or Base UI
 
-Every component exists in two versions that look and measure the same. The GitHub and URL addresses above install the Radix UI version, and the namespace address picks the version from your project's style. To choose by hand, use `/r/{name}.json` for Radix UI and `/r/base/{name}.json` for Base UI:
-
-```bash
-npx shadcn@latest add https://react95-ui.hjjam100.workers.dev/r/base/button.json
-```
+Every component exists in two versions that look and measure the same. `@react95-ui/...` picks the version from your project's style; the URL addresses above let you choose by hand (`/r/{name}.json` for Radix UI, `/r/base/{name}.json` for Base UI).
 
 
 Items in one registry only depend on items in the same registry, so a project never ends up with both libraries unless you mix the addresses yourself. 34 of the 65 files differ; the rest (Window, Table, Calendar, ...) do not use either library and are the same file in both. Drawer and Command are built on `vaul` and `cmdk` in both versions.
